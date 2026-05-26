@@ -1,0 +1,21 @@
+export const ROUTES = {
+  home: '/',
+  products: '/products',
+  productDetail: (slug: string) => `/products/${slug}`,
+  category: (slug: string) => `/categories/${slug}`,
+  cart: '/cart',
+  checkout: '/checkout',
+  sizeGuide: '/size-guide',
+  orderSuccess: (orderNumber: string) => `/order-success/${orderNumber}`,
+  admin: {
+    root: '/admin',
+    login: '/admin/login',
+    dashboard: '/admin',
+    categories: '/admin/categories',
+    products: '/admin/products',
+    productNew: '/admin/products/new',
+    productEdit: (id: string) => `/admin/products/${id}/edit`,
+    orders: '/admin/orders',
+    orderDetail: (id: string) => `/admin/orders/${id}`,
+  },
+} as const

@@ -1,73 +1,55 @@
-# React + TypeScript + Vite
+# Garment Store Webapp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Production-ready React storefront + admin panel for the Garment Store API.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19 + TypeScript + Vite
+- Tailwind CSS v4
+- TanStack Query (server state)
+- Redux Toolkit (cart, auth, UI toasts)
+- React Router v7 (lazy routes)
+- Axios + React Hook Form + Zod
 
-## React Compiler
+## Quick start
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+cp env.example .env
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Default `.env` uses **mock API** (`VITE_USE_MOCK_API=true`) so the app runs without the backend.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Mock admin login
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- Email: `admin@garmentstore.com`
+- Password: `admin123`
+
+## Connect to FastAPI
+
+When the API is available:
+
+```env
+VITE_API_BASE_URL=http://localhost:8000/api/v1
+VITE_USE_MOCK_API=false
+```
+
+Vite proxies `/api` → `http://localhost:8000` in development.
+
+## Architecture
+
+```
+src/
+├── api/           # Axios client, endpoints
+├── services/      # API service layer
+├── hooks/         # React Query hooks, utilities
+├── store/         # Redux slices (cart, auth, ui)
+├── types/         # TypeScript domain types
+├── schemas/       # Zod validation
+├── pages/         # Route pages (public + admin)
+├── features/      # Feature components
+├── components/    # Shared UI
+├── layouts/       # Store + Admin layouts
+└── routes/        # Router + protected routes
 ```
